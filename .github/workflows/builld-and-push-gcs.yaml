@@ -45,8 +45,17 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@16361eb4acea8698b220b76c0d4e84e1fd22c61d # v2
         with:
-          hugo-version: '0.145.0'
+          hugo-version: '0.171.1'
           extended: true
+
+      # The theme compiles its SCSS with css.Sass; Hugo no longer bundles
+      # LibSass (removed in 0.170), so it needs the Dart Sass binary.
+      - name: Install Dart Sass
+        env:
+          DART_SASS_VERSION: 1.108.2
+        run: |
+          curl -fsSL "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" | tar -xz -C "${RUNNER_TEMP}"
+          echo "${RUNNER_TEMP}/dart-sass" >> "${GITHUB_PATH}"
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
